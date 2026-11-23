@@ -30,7 +30,7 @@ PLAIN = DATA / 'refunds.parquet'      # local only (.gitignore)
 ENC = DATA / 'refunds.parquet.enc'    # published
 KEY = DATA / '.key'                   # local only (.gitignore)
 SITE_URL = os.environ.get('SITE_URL', 'https://sergeygerasimov-png.github.io/Support-Dash/')
-DAGS_PATH = os.environ.get('DAGS_PATH', '/Users/sgerasimov/Desktop/work_nomad/dags')
+DAGS_PATH = os.environ.get('DAGS_PATH', '/Users/sgerasimov/Desktop/dags')
 
 # breakdowns + segment columns: blanks become '(none)'
 SEGMENT_COLS = ['subscription_plan', 'geo_country', 'utm_source', 'payment_type', 'mid', 'age', 'gender',
@@ -40,7 +40,7 @@ KEEP = ['order_key', 'date', 'amount', 'type', 'product', *SEGMENT_COLS, 'refund
 
 def pull():
     sys.path.insert(0, DAGS_PATH)
-    from services.clickhouse import ClickHouseBaseHook
+    from services.clickhouse_personal import ClickHouseBaseHook
 
     client = ClickHouseBaseHook()
     try:
